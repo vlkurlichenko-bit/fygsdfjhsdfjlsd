@@ -260,6 +260,57 @@ nav button.on{color:#ffcb54}nav button.on:after{left:15%;right:15%;height:3px}
 .shopTabs button{color:#c6d1de;font-size:1.03rem;font-weight:650;padding:.15rem .55rem 1.02rem;white-space:nowrap;border-bottom:.17rem solid transparent}
 .shopTabs button[aria-pressed=true]{border-color:var(--gold);color:#ffcb54}
 .shopTabs button:hover{color:white}
+.shopTabs [data-action=promo]{color:#ffcb54;margin-left:auto}
+#collection.promoOpen .marketHead>:not(h2),.promoOpen .marketSide,.promoOpen .shopCompensation,.promoOpen .modelRow,.promoOpen #goods{display:none}
+.market.promoOpen .marketBody{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+.promoOpen .shopTabs{margin-right:0}
+#promoPanel{display:flex;flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.promoCard{position:relative;display:grid;grid-template-columns:minmax(0,1.58fr) 1fr;width:min(100%,74rem);min-height:min(30rem,100%);margin:auto;isolation:isolate;border:1px solid #90acd452;background:linear-gradient(104deg,#101d2d 4%,#162b41 57%,#2d405345),var(--sun) center/cover;box-shadow:0 1.5rem 5rem #04091255}
+.promoCard:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(116deg,#fbd17b0f 0 1px,transparent 1px 1.3rem),linear-gradient(116deg,transparent 59%,#ffb8354a 59% 59.4%,transparent 59.4% 60%,#ffbf351f 60% 75%,transparent 75%);mask-image:linear-gradient(90deg,transparent 35%,#000 85%)}
+.promoCard form{align-self:center;min-width:0;padding:3rem 0 1rem 3.4rem}
+.promoCard h3{margin:.65rem 0 1.8rem;font-size:2.8rem}
+.promoEntry{display:flex;gap:.65rem}
+#promoInput{min-width:0;flex:1;padding:0 1.2rem;font:600 max(16px,1.16rem) Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;color:white;background:#09121ed9;border:1px solid #8296b675;outline:none;border-radius:0}
+#promoInput::placeholder{color:#8f9fb4}
+#promoInput:focus{border-color:var(--gold)}
+#promoInput[aria-invalid=true]{border-color:#ff8989}
+.promoEntry .primary{padding:0 1.3rem}
+#promoResult{min-height:7.6rem;padding-top:1.3rem;color:#c3d0df;font-size:max(12px,1rem);line-height:1.45}
+#promoResult.promoError{color:#ff9e95}
+.promoSuccess b{display:block;color:#81ebba;font-size:.95em}
+.promoSuccess strong{display:block;color:white;margin:.25rem 0;font-size:1.23em}
+.promoSuccess button{color:var(--gold);font-weight:700;gap:.25rem}
+.promoArt{position:relative;isolation:isolate;overflow:hidden;pointer-events:none;display:grid;place-items:center}
+.promoArt img{position:absolute;width:87%;height:65%;object-fit:contain;filter:drop-shadow(.3rem 1rem .7rem #04070da3)}
+.promoArt img:first-child:not(:only-child){top:2%;left:5%;transform:rotate(-26deg);width:84%}
+.promoArt img+img{bottom:1%;right:2%;transform:rotate(9deg);width:74%}
+.promoArt .credit{font-size:min(11.5rem,24vh);filter:drop-shadow(.035em .075em 0 #b37921) drop-shadow(.06em .12em .08em #0005);transform:rotate(10deg)}
+@media(max-width:980px),(max-height:520px){
+.market .shopTabs{gap:1vw;flex-shrink:0}
+.market .shopTabs button{padding:.35rem .45rem .8rem;min-height:34px;font-size:clamp(10px,1.35vw,1.28rem)}
+.promoCard{grid-template-columns:minmax(0,1.83fr) 1fr;min-height:min(25rem,100%)}
+.promoCard form{padding:2rem 0 1rem 2.4rem}
+.promoEntry .primary{height:max(40px,4rem);font-size:max(12px,1.1rem);min-width:0}
+#promoInput{padding:0 .9rem;letter-spacing:0}
+.promoCard h3{margin:.55rem 0 1.3rem}
+#promoResult{padding-top:.85rem;min-height:6rem}
+}
+@media(max-width:660px),(max-height:340px){
+.market .shopTabs{margin-bottom:.55rem;gap:.5vw}
+.market .shopTabs button{padding:.25rem .4rem .55rem}
+.promoCard{grid-template-columns:minmax(0,3fr) 1fr}
+.promoCard form{padding:1.2rem 0 .45rem 1.65rem}
+.promoCard .overline{display:none}
+.promoCard h3{margin:0 0 .85rem;font-size:2.4rem}
+.promoSuccess strong{font-size:1.04em}
+}
+@media(max-width:520px){
+.promoCard{display:block;min-height:0}
+.promoCard form{padding:1.6rem}
+.promoEntry{display:grid}
+#promoInput{height:42px}
+.promoArt{display:none}
+}
 #goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;grid-auto-rows:13.9rem;align-content:start;scrollbar-width:thin;scrollbar-color:#54677d #111c2a;overflow:auto;padding-right:.8rem;min-height:0;flex:1;outline:none}
 .product{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;position:relative;overflow:hidden;text-align:left;background:#1a2532;border:1px solid #8199b53f;isolation:isolate;border-radius:.2rem}
 .product:before,.checkout:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 57% 51%,var(--tone) 0%,transparent 80%),linear-gradient(135deg,#72809299,transparent 70%);opacity:.32}
@@ -1721,6 +1772,7 @@ const saveKey='cs3-local-v1-'+(FREE?'free':'career')
 const mixDefaults={self:81,nearby:88,gear:83,shots:78}
 let data={mission:0,side:0,operator:0,owned:[...starter],copies:{},pistol:125,equip:0,gloves:11,knife:16,credits:0,contracts:{},records:{},vol:45,mute:false,sens:50,quality:1,hints:true,map:0,diff:0,wins:0,stats:{}}
 data.profile=readProfile()
+data.promoV1=[]
 data.mix={...mixDefaults}
 data.reticle=readReticle()
 data.arms=readArms()
@@ -1754,6 +1806,7 @@ let loaded={mission:ok(o.mission,5)?o.mission:Math.min(o.map,2),side:ok(o.side,1
 for(let key of ['credits','equip','gloves','knife','wins','vol','sens','mute','map','diff','quality'])loaded[key]=o[key]
 if(refund||o.gammaRefund===true)loaded.gammaRefund=true
 if(o.bladeCompensationClaimed===true)loaded.bladeCompensationClaimed=true
+loaded.promoV1=Array.isArray(o.promoV1)?[...new Set(o.promoV1.filter(i=>ok(i,499)))]:[]
 loaded.profile=readProfile(o.profile)
 loaded.mix={...mixDefaults}
 loaded.reticle=readReticle(o.reticle)
@@ -10925,7 +10978,10 @@ ${FREE?'':`<label><input id="canAfford" type="checkbox"> Хватает кред
 </aside>
 <div class="marketMain">
 <section class="shopCompensation${data.bladeCompensationClaimed?' claimed':''}" aria-live="polite">${compensationOffer()}</section>
-<div class="shopTabs">${[-1,...slots].map(k=>`<button data-category="${k}">${k===-1?'Все товары':categories[k]}</button>`).join('')}</div>
+<div class="shopTabs">${[-1,...slots].map(k=>`<button data-category="${k}">${k===-1?'Все товары':categories[k]}</button>`).join('')}
+<button data-action="promo" aria-controls="promoPanel" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C10-2 0 5 7 9h5c2-11 12-4 5 0z"/></svg>Промокод</button>
+</div>
+<section id="promoPanel" hidden></section>
 <div class="modelRow" role="group" aria-label="Фильтр по модели" hidden></div>
 <div id="goods" tabindex="0" aria-label="Каталог скинов"></div></div>
 </div>`
@@ -10945,6 +11001,12 @@ showGoods(true)
 const matchesShopGrade=(id,grade)=>!grade||rarity[id]===grade&&(grade!==5||[1,2].includes(itemCat(id)))
 function showGoods(keep=false){
 const st=shopState,grid=$('#goods')
+if(!$('#promoPanel').hidden){
+$('#collection').classList.remove('promoOpen')
+$('#promoPanel').hidden=true
+$('#promoPanel').replaceChildren()
+$('[data-action="promo"]').setAttribute('aria-pressed','false')
+}
 const key=s=>s.toLowerCase().replace(/м(?=4|9)/g,'m').replace(/ак(?=[ -]*47)/g,'ak').replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'')
 const q=key(st.query)
 const list=goods.filter(id=>{
@@ -10986,6 +11048,7 @@ function ownedSet(set){
 return slots.map(c=>pools[c].filter(i=>items[i].set===set&&own(i)&&teamModel(gunIndex(i),data.side)===gunIndex(i)).sort((a,b)=>Number(equipped(b))-Number(equipped(a))||rarity[b]-rarity[a])[0]).filter(id=>id!=null)
 }
 function shopAction(d){
+if(d.action==='promo'){openPromo();return true}
 if(d.action==='claimBladeCompensation'){claimBladeCompensation();return true}
 if(d.action==='wearSet'&&shopState.set){
 for(let id of ownedSet(shopState.set))assignGear(id)
@@ -11030,6 +11093,108 @@ const count=qty(id)
 if(count)data.copies[id]=count+1;else data.owned.push(id)
 save();closePanel();bank();sfx('unlock')
 display='obtained';collection()
+}
+
+
+const promoKeys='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'.match(/.{16}/g)||[]
+const promoTiers=JSON.parse('[[50,50000],[150,10000],[300,5000],[304,0,17],[308,0,20],[312,0,47],[316,0,48],[320,0,49],[324,0,50],[328,0,51],[332,0,52],[336,0,53],[340,0,54],[344,0,55],[348,0,56],[352,0,57],[356,0,58],[360,0,59],[364,0,61],[368,0,62],[372,0,63],[376,0,64],[380,0,67],[384,0,12],[388,0,14],[392,0,37],[396,0,68],[400,0,69],[404,0,70],[408,0,71],[412,0,72],[416,0,73],[420,0,74],[424,0,75],[428,0,76],[432,0,77],[436,0,78],[440,0,79],[444,0,80],[448,0,81],[452,0,82],[456,0,83],[460,0,84],[464,0,56,72],[468,0,49,70],[472,0,59,83],[476,0,53,75],[480,0,54,69],[484,0,61,73],[488,0,62,74],[492,0,63,79],[496,0,64,84],[500,0,67,81]]')
+const promoScope=WEB_GAME?new URL('.',location.href).pathname:''
+function seenPromo(i){
+if(data.promoV1.includes(i))return true
+
+for(const prefix of WEB_GAME?['cs3-site:'+promoScope+':','cs3-mobile-site:'+promoScope+':']:['']){
+for(const edition of ['career','free']){
+const raw=localStorage.getItem(prefix+'cs3-local-v1-'+edition)
+if(!raw)continue
+try{if(JSON.parse(raw)?.promoV1?.includes(i))return true}catch{}
+}
+}
+return false
+}
+function grantPromo(i){
+if(seenPromo(i))return 'Промокод уже использован'
+const [,amount,...ids]=promoTiers.find(t=>t[0]>i)
+const before=data
+if(data.credits+amount>1000000000||ids.some(id=>qty(id)>=1000000000))return 'Достигнут лимит сохранения'
+data={...before,credits:before.credits+amount,owned:[...before.owned],copies:{...before.copies},promoV1:[...before.promoV1,i]}
+for(const id of ids){
+const n=qty(id)
+if(n)data.copies[id]=n+1
+else data.owned.push(id)
+}
+
+if(!save()){
+data=before
+return 'Не удалось сохранить награду. Обновите страницу и повторите ввод.'
+}
+return {amount,ids}
+}
+function openPromo(){
+const box=$('#promoPanel')
+if(!box||!box.hidden)return
+$('#collection').classList.add('promoOpen')
+for(const b of all('.shopTabs button'))b.setAttribute('aria-pressed',String(b.dataset.action==='promo'))
+box.hidden=false
+box.innerHTML='<div class="promoCard"><form autocomplete="off">'+tag('CS3  /  Награды')+
+'<h3><label for="promoInput">Активация промокода</label></h3>'+
+'<div class="promoEntry"><input id="promoInput" type="text" maxlength="48" placeholder="XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocorrect="off" autocapitalize="characters" enterkeyhint="go" aria-describedby="promoResult">'+
+'<button class="primary" type="submit">Активировать</button></div>'+
+'<div id="promoResult" role="status" aria-live="polite" aria-atomic="true"></div>'+
+'</form><div class="promoArt" aria-hidden="true"></div></div>'
+const form=box.querySelector('form'),input=$('#promoInput'),btn=form.querySelector('button'),out=$('#promoResult'),art=$('.promoArt')
+function clear(){
+out.className=''
+out.textContent=FREE?'Кредиты здесь безлимитны. Коды на кредиты лучше вводить в «Карьере».':'Каждый код действует один раз в этом браузере.'
+input.removeAttribute('aria-invalid')
+art.innerHTML=picture(56)+picture(72)
+}
+function error(text){
+out.className='promoError'
+out.textContent=text
+input.setAttribute('aria-invalid','true')
+input.select()
+}
+function success({amount,ids}){
+bank()
+if(!FREE)$('.shopWallet strong').innerHTML=priceTag(data.credits)
+input.value=''
+input.blur()
+out.className='promoSuccess'
+const title=amount?'+'+fmt(amount)+' кредитов':ids.map(id=>shopModel(id)+' «'+items[id].skin+'»').join(' + ')
+const extra=amount?(FREE?'Баланс безлимитный':'Баланс · '+fmt(data.credits)+' кр.'):'<button type="button" data-tab="armory">В инвентарь '+icon('arrow')+'</button>'
+out.innerHTML='<b>'+icon('check')+' Промокод активирован</b><strong>'+title+'</strong>'+extra
+art.innerHTML=amount?'<span class="credit">К</span>':ids.map(id=>picture(id)).join('')
+sfx('unlock')
+}
+clear()
+input.oninput=()=>{if(out.className)clear()}
+const active=()=>form.isConnected&&!box.hidden&&mode==='lobby'&&tab==='shop'&&display==='overview'&&$('#overlay').hidden
+form.onsubmit=async e=>{
+e.preventDefault()
+if(btn.disabled||!active())return
+const code=input.value.normalize('NFKC').toUpperCase().replace(/[\s\u2010-\u2015\u2212-]/g,'')
+if(!code&&out.className==='promoSuccess')return
+if(!code)return error('Введите промокод')
+if(!/^[A-HJ-NP-Z2-9]{16}$/.test(code))return error('Неверный промокод')
+if(!globalThis.crypto?.subtle)return error('Для проверки откройте игру по HTTPS или из файла.')
+btn.disabled=input.readOnly=true
+try{
+const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code))
+if(!active())return
+const index=promoKeys.indexOf(btoa(String.fromCharCode(...new Uint8Array(bytes))).slice(0,16))
+if(index<0)return error('Неверный промокод')
+const claim=()=>{
+if(!active())return
+const result=grantPromo(index)
+if(typeof result==='string')error(result)
+else success(result)
+}
+if(navigator.locks)await navigator.locks.request('cs3-promo:'+promoScope,claim)
+else claim()
+}catch{if(active())error('Проверка недоступна. Проверьте доступ к сохранениям.')}
+finally{btn.disabled=input.readOnly=false}
+}
+if(matchMedia('(pointer:fine)').matches)input.focus()
 }
 
 let display='overview',chosenTab=-1,fromPage='home',modelHand=false
@@ -12030,7 +12195,13 @@ else if(d.action==='resetMix'){data.mix={...mixDefaults};updateMixer();save();so
 else if(d.action==='saveManager')saveManager()
 else if(d.action==='export')exportSave()
 else if(d.action==='import')$('#importSave').click()
-else if(d.action==='useSave'&&pendingProgress){data=pendingProgress;pendingProgress=null;const refund=data.refund;delete data.refund;const written=progressStore?progressStore.restore():save();soundOn();closePanel();setLobby();switchTab('home');toast(!written?'Копия загружена только в эту вкладку':refund?'Бабочка снята с продажи · Возвращено 10 000 кр.':'Прогресс восстановлен')}
+else if(d.action==='useSave'&&pendingProgress){
+pendingProgress.promoV1=[...new Set([...data.promoV1,...pendingProgress.promoV1])]
+data=pendingProgress;pendingProgress=null;const refund=data.refund;delete data.refund
+const written=progressStore?progressStore.restore():save()
+soundOn();closePanel();setLobby();switchTab('home')
+toast(!written?'Копия загружена только в эту вкладку':refund?'Бабочка снята с продажи · Возвращено 10 000 кр.':'Прогресс восстановлен')
+}
 else if(d.action==='back')back()
 else if(d.action==='resume')resumeGame()
 else if(d.action==='exit')returnToLobby()
@@ -12046,7 +12217,9 @@ if(e.code==='Escape'&&e.target.id==='searchSkin'&&e.target.value)return
 if(e.code==='Escape'&&mode!=='paused')back()
 if(mode==='lobby'&&e.code==='Enter'&&tab==='play'&&$('#overlay').hidden&&!e.target.closest('button')){soundOn();startGame()}
 })
-renderIcons();setLobby();switchTab('home');progressStore?.mount();if(showRefund)toast('Компенсация за бабочку «Гамма-волны» · +10 000 кр.')
+renderIcons();setLobby();switchTab(location.hash==='#promo'?'shop':'home')
+if(tab==='shop')openPromo()
+progressStore?.mount();if(showRefund)toast('Компенсация за бабочку «Гамма-волны» · +10 000 кр.')
 for(let i=0;i<32;i++){
 const pt=document.createElement('i');pt.style.cssText=`left:${rnd(16,97)}%;width:${rnd(1,3)}px;height:${rnd(1,3)}px;animation-delay:-${rnd(0,14)}s;animation-duration:${rnd(6,14)}s`;$('#sparks').append(pt)
 }
