@@ -1,0 +1,24 @@
+{
+  "name": "CS3 Mobile — Безлимит",
+  "short_name": "CS3 ∞",
+  "id": "./mobile-infinite.html",
+  "start_url": "./mobile-infinite.html",
+  "scope": "./",
+  "lang": "ru",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#171329",
+  "background_color": "#131121",
+  "icons": [
+    {
+      "src": "cs3-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "cs3-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
