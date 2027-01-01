@@ -33,7 +33,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ;(()=>{
 "use strict";
-const style=document.createElement("style");style.textContent="/* Shared two-player lobby, scaled independently of the in-game HUD. */\n.netEnter{height:3.94rem;min-height:34px;padding:0 1.4rem;border:1px solid #a6c5e08f;background:linear-gradient(112deg,#25384cfa,#102035f2);color:#eff7ff;white-space:nowrap;font:700 max(12px,1.14rem) oswald;text-transform:uppercase;letter-spacing:.045em}\n#home .netEnter{position:absolute;bottom:calc(3.3vh + 5.1rem);right:calc(var(--rail) + var(--edge));width:15.7rem;height:3.65rem;justify-content:center;box-shadow:0 .6rem 1.8rem #03080f40}\n.netEnter .icon{color:var(--gold)}\n.netEnter:hover,.duoAlt:hover{border-color:var(--gold);color:var(--gold)}\n#party{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;z-index:51;background:linear-gradient(112deg,#060e1af5,#09111fc9),var(--place) center/cover;padding:max(2vh,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right)) max(2vh,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left));font:500 clamp(12px,min(1.35vw,2.4vh),23px)/1.4 golos,Arial,sans-serif}\n.duoBox{width:min(61em,100%);background:linear-gradient(115deg,#18293cef,#0f1b2bed);border:1px solid #96b5d452;box-shadow:0 1.4em 5em #0007;position:relative}\n.duoTitle{display:flex;align-items:center;gap:1.55em;border-bottom:1px solid #ffffff24;padding:1.05em 1.7em}\n.duoTitle .overline{font-size:.77em}\n.duoTitle h2,.duoBox h3{font-size:2em}\n.duoTitle .ico{margin-left:auto;font-size:1.25em;min-width:32px;min-height:32px}\n.duoTitle em{font:600 .55em golos;color:#91acbf;margin-left:.45em;vertical-align:middle}\n.duoSplit{display:grid;grid-template-columns:42% 58%;min-width:0}\n.duoSplit>div,.duoSplit>form,.duoNote{padding:1.65em;display:flex;flex-direction:column;gap:1em;min-width:0}\n.duoBox .label{font-size:.77em;color:#d4deeb}\n.duoBox p{color:#c6d2e0;line-height:1.42;font-size:.98em}\n.duoBox .primary,.duoAlt{min-height:max(36px,3.35em);height:auto;padding:.45em 1.55em;min-width:0;white-space:nowrap;font-weight:750;font-size:.98em;letter-spacing:.03em}\n.duoAlt{border:1px solid #6f899e;background:#162637;color:#e5f0ff}\n.duoText{color:#ffcf6d;font-size:.94em;min-height:30px}\n.duoText:hover{text-decoration:underline}\n.duoBox input,.duoBox select,.duoBox textarea{width:100%;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;min-width:0;outline:none;border:1px solid #839db961;background:#0b1524;color:white;font:650 max(16px,1em) golos;border-radius:0;padding:.85em}\n.duoBox input:focus,.duoBox select:focus,.duoBox textarea:focus{border-color:var(--gold)}\n.duoBox input{text-transform:uppercase;letter-spacing:.12em}\n.duoBox textarea{height:5em;resize:none;font-size:16px;word-break:break-all}\n.intro .duoSplit{grid-template-columns:1.1fr 1fr}\n.hostIntro{background:linear-gradient(10deg,#0b1726 2%,#10203899 78%),var(--place) center/cover}\n.hostIntro .label{color:var(--gold)}\n.hostIntro h3{font-size:2.55em}\n.hostIntro p{color:#f5f7fb;text-shadow:0 1px 5px #000}\n.hostIntro .primary{margin-top:auto}\n#duoJoin{justify-content:center}\n#duoJoin label{font-size:1.45em;font-weight:700}\n#partyInfo{color:#bacbdd;overflow-wrap:anywhere;font-size:.92em;line-height:1.45}\n.intro #partyInfo,.duoFoot{padding:1em 1.8em;border-top:1px solid #ffffff21}\n.teamList{background:#07101e55}\n.lobbyKey,.duoSlot,.duoLinks,.duoFoot,.duoMap{display:flex;align-items:center;gap:.8em;justify-content:space-between}\n.bigKey{font:700 1.8em oswald,sans-serif;letter-spacing:.09em;user-select:all;-webkit-user-select:all}\n.lobbyKey .duoAlt{padding:.5em .9em;font-size:.86em}\n.duoSlot{border:1px solid #cfe7ff21;padding:.85em;background:#b8d7fc09}\n.duoSlot>b{color:#a6bdd0;font:700 1.45em oswald}\n.duoSlot strong,.duoSlot small{display:block}\n.duoSlot small{color:#b4c6d7;font-size:.9em}\n.duoSlot em{font-style:normal;text-transform:uppercase;font-size:.72em;letter-spacing:.06em;color:var(--gold)}\n.duoSlot .icon{margin-left:auto;color:#9badbe}\n.duoSlot.set .icon,.duoSlot.set small,.netBadge{color:#6ee6be}\n.duoLinks{margin-top:auto;flex-wrap:wrap;font-size:.94em}\n.duoMap{min-height:6.7em;background:linear-gradient(98deg,#0e1929cf,#17293b42),var(--place) center 46%/cover;padding:1em}\n.duoMap select{width:auto;min-width:53%;padding:.55em .9em;background:#07111ce8;cursor:pointer}\n.duoMap select:disabled{opacity:1;cursor:default}\n.duoModes,.duoDiff{display:grid;grid-template-columns:repeat(2,1fr);gap:.5em}\n.duoDiff{grid-template-columns:1fr 1fr 1.32fr;margin-top:auto}\n.duoModes button,.duoDiff button,.duoRule{min-height:max(32px,3em);font-size:.98em;font-weight:650;border:1px solid #b0c9df33;background:#17283b;color:#c2d0df}\n.duoBox button[aria-pressed=true]{color:#ffce5f;border-color:#ffc047;background:#ffbc2915}\n.duoBox button[aria-pressed]:disabled{opacity:.93;filter:none}\n.duoBox button[aria-pressed]:hover:enabled{color:#fff;border-color:#f1ce7c}\n.duoRule{display:flex;align-items:center;gap:.8em;font-size:.9em;padding:.6em 1em;margin-top:auto}\n.duoRule .icon{color:var(--gold)}\n.duoFoot .primary{min-width:15em}\n.duoRoom .matchSetup p{font-size:.95em}\n.duoNote .duoLinks{justify-content:flex-end}\n.pauseBox{max-width:35em}\n.manualBox{max-width:49em}\n@media(max-height:600px),(max-width:850px){\n #party{padding-block:max(1vh,env(safe-area-inset-top));font-size:clamp(11px,min(1.57vw,3.1vh),17px)}\n .duoSplit>div,.duoSplit>form,.duoNote{padding:1em;gap:.65em}\n .duoTitle{padding:.38em 1em}\n .duoTitle h2{font-size:1.65em}\n .duoBox .primary,.duoAlt{min-height:34px;padding:.4em 1em}\n .duoMap{min-height:4.7em;padding:.65em 1em}\n .duoMap select{font-size:14px;padding:.36em}\n .intro #partyInfo,.duoFoot{padding:.55em 1em}\n .duoSlot{padding:.59em .85em}\n .hostIntro h3{font-size:2.06em}\n #play .netEnter{height:max(38px,4.1rem);padding:0 1.25rem}\n #play .start{gap:1rem}\n #play #prize{display:none}\n}\n@media(max-height:350px){\n #party{padding-block:0}\n .duoTitle{padding:.1em 1em}\n .duoMap{min-height:0;padding:.35em .6em}\n .duoSplit>div,.duoSplit>form,.duoNote{padding:.64em .8em;gap:.43em}\n .duoModes button,.duoDiff button,.duoRule{min-height:28px}\n .duoSlot{padding:.36em .65em}\n .duoFoot{padding:.36em 1em}\n .duoLinks{gap:.4em}\n .duoBox p{font-size:11px}\n #play .netEnter{height:35px}\n}\n@media(max-width:550px){\n .duoSplit,.intro .duoSplit{grid-template-columns:1fr}\n .duoTitle .overline{display:none}\n .duoFoot .primary{min-width:0}\n}\n@media(max-width:680px){\n #play .netEnter{padding:0 1rem}\n #play .netEnter .icon{display:none}\n}\n";document.head.append(style)
+const style=document.createElement("style");style.textContent="/* Shared two-player lobby, scaled independently of the in-game HUD. */\n.netEnter{height:3.94rem;min-height:34px;padding:0 1.4rem;border:1px solid #a6c5e08f;background:linear-gradient(112deg,#25384cfa,#102035f2);color:#eff7ff;white-space:nowrap;font:700 max(12px,1.14rem) oswald;text-transform:uppercase;letter-spacing:.045em}\n#home .netEnter{position:absolute;bottom:calc(3.3vh + 5.1rem);right:calc(var(--rail) + var(--edge));width:15.7rem;height:3.65rem;justify-content:center;box-shadow:0 .6rem 1.8rem #03080f40}\n.netEnter .icon{color:var(--gold)}\n.netEnter:hover,.duoAlt:hover{border-color:var(--gold);color:var(--gold)}\n#party{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;z-index:51;background:linear-gradient(112deg,#060e1af5,#09111fc9),var(--place) center/cover;padding:max(2vh,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right)) max(2vh,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left));font:500 clamp(12px,min(1.35vw,2.4vh),23px)/1.4 golos,Arial,sans-serif}\n.duoBox{width:min(61em,100%);background:linear-gradient(115deg,#18293cef,#0f1b2bed);border:1px solid #96b5d452;box-shadow:0 1.4em 5em #0007;position:relative}\n.duoTitle{display:flex;align-items:center;gap:1.55em;border-bottom:1px solid #ffffff24;padding:1.05em 1.7em}\n.duoTitle .overline{font-size:.77em}\n.duoTitle h2,.duoBox h3{font-size:2em}\n.duoTitle .ico{margin-left:auto;font-size:1.25em;min-width:32px;min-height:32px}\n.duoTitle em{font:600 .55em golos;color:#91acbf;margin-left:.45em;vertical-align:middle}\n.duoRoom .duoTitle{gap:.65em}\n.duoRoom .duoTitle h2{white-space:nowrap}\n.duoRoom .duoTitle .ico{margin-left:0;color:#aabed2}\n.duoNav{display:flex;align-items:stretch;gap:.45em;margin-left:auto}\n.duoNav button{padding:.44em .78em;min-height:32px;gap:.45em;font-size:.92em;color:#e3edf6;background:#a5c9ec0e;border:1px solid #a7bfd53b}\n.duoNav .icon{color:var(--gold);width:1.28em;height:1.28em}\n.duoNav button:hover,.duoNav button:focus-visible{color:var(--gold);border-color:#ffbf35aa;background:#ffbf3512}\n#lobby>header nav .duoReturn{color:var(--gold);font-size:1.2rem;background:linear-gradient(0deg,#ffb92924,transparent);box-shadow:inset 0 -3px currentColor}\n#lobby>header nav .duoReturn.partnerReady{color:#7decc7;background:linear-gradient(0deg,#64ffc524,transparent)}\n#duoPauseStats{color:var(--gold);font-variant-numeric:tabular-nums}\n@media(max-width:720px){\n .duoNav button{padding:.4em .6em}\n .duoNav button:not(:last-child) .icon{display:none}\n .duoRoom .duoTitle{padding-inline:.75em}\n}\n@media(max-width:510px){\n .duoRoom .duoTitle{flex-wrap:wrap}\n .duoRoom .duoTitle .ico{margin-left:auto}\n .duoNav{order:1;width:100%}\n .duoNav button{flex:auto;font-size:10px;padding:.35em}\n}\n.duoSplit{display:grid;grid-template-columns:42% 58%;min-width:0}\n.duoSplit>div,.duoSplit>form,.duoNote{padding:1.65em;display:flex;flex-direction:column;gap:1em;min-width:0}\n.duoBox .label{font-size:.77em;color:#d4deeb}\n.duoBox p{color:#c6d2e0;line-height:1.42;font-size:.98em}\n.duoBox .primary,.duoAlt{min-height:max(36px,3.35em);height:auto;padding:.45em 1.55em;min-width:0;white-space:nowrap;font-weight:750;font-size:.98em;letter-spacing:.03em}\n.duoAlt{border:1px solid #6f899e;background:#162637;color:#e5f0ff}\n.duoText{color:#ffcf6d;font-size:.94em;min-height:30px}\n.duoText:hover{text-decoration:underline}\n.duoBox input,.duoBox select,.duoBox textarea{width:100%;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;min-width:0;outline:none;border:1px solid #839db961;background:#0b1524;color:white;font:650 max(16px,1em) golos;border-radius:0;padding:.85em}\n.duoBox input:focus,.duoBox select:focus,.duoBox textarea:focus{border-color:var(--gold)}\n.duoBox input{text-transform:uppercase;letter-spacing:.12em}\n.duoBox textarea{height:5em;resize:none;font-size:16px;word-break:break-all}\n.intro .duoSplit{grid-template-columns:1.1fr 1fr}\n.hostIntro{background:linear-gradient(10deg,#0b1726 2%,#10203899 78%),var(--place) center/cover}\n.hostIntro .label{color:var(--gold)}\n.hostIntro h3{font-size:2.55em}\n.hostIntro p{color:#f5f7fb;text-shadow:0 1px 5px #000}\n.hostIntro .primary{margin-top:auto}\n#duoJoin{justify-content:center}\n#duoJoin label{font-size:1.45em;font-weight:700}\n#partyInfo{color:#bacbdd;overflow-wrap:anywhere;font-size:.92em;line-height:1.45}\n.intro #partyInfo,.duoFoot{padding:1em 1.8em;border-top:1px solid #ffffff21}\n.teamList{background:#07101e55}\n.lobbyKey,.duoSlot,.duoLinks,.duoFoot,.duoMap{display:flex;align-items:center;gap:.8em;justify-content:space-between}\n.bigKey{font:700 1.8em oswald,sans-serif;letter-spacing:.09em;user-select:all;-webkit-user-select:all}\n.lobbyKey .duoAlt{padding:.5em .9em;font-size:.86em}\n.duoSlot{border:1px solid #cfe7ff21;padding:.85em;background:#b8d7fc09}\n.duoSlot>b{color:#a6bdd0;font:700 1.45em oswald}\n.duoSlot strong,.duoSlot small{display:block}\n.duoSlot small{color:#b4c6d7;font-size:.9em}\n.duoSlot em{font-style:normal;text-transform:uppercase;font-size:.72em;letter-spacing:.06em;color:var(--gold)}\n.duoSlot .icon{margin-left:auto;color:#9badbe}\n.duoSlot.set .icon,.duoSlot.set small,.netBadge{color:#6ee6be}\n.duoLinks{margin-top:auto;flex-wrap:wrap;font-size:.94em}\n.duoMap{min-height:6.7em;background:linear-gradient(98deg,#0e1929cf,#17293b42),var(--place) center 46%/cover;padding:1em}\n.duoMap select{width:auto;min-width:53%;padding:.55em .9em;background:#07111ce8;cursor:pointer}\n.duoMap select:disabled{opacity:1;cursor:default}\n.duoModes,.duoDiff{display:grid;grid-template-columns:repeat(2,1fr);gap:.5em}\n.duoDiff{grid-template-columns:1fr 1fr 1.32fr;margin-top:auto}\n.duoModes button,.duoDiff button,.duoRule{min-height:max(32px,3em);font-size:.98em;font-weight:650;border:1px solid #b0c9df33;background:#17283b;color:#c2d0df}\n.duoBox button[aria-pressed=true]{color:#ffce5f;border-color:#ffc047;background:#ffbc2915}\n.duoBox button[aria-pressed]:disabled{opacity:.93;filter:none}\n.duoBox button[aria-pressed]:hover:enabled{color:#fff;border-color:#f1ce7c}\n.duoRule{display:flex;align-items:center;gap:.8em;font-size:.9em;padding:.6em 1em;margin-top:auto}\n.duoRule .icon{color:var(--gold)}\n.duoFoot .primary{min-width:15em}\n.duoRoom .matchSetup p{font-size:.95em}\n.duoNote .duoLinks{justify-content:flex-end}\n.pauseBox{max-width:35em}\n.manualBox{max-width:49em}\n@media(max-height:600px),(max-width:850px){\n #party{padding-block:max(1vh,env(safe-area-inset-top));font-size:clamp(11px,min(1.57vw,3.1vh),17px)}\n .duoSplit>div,.duoSplit>form,.duoNote{padding:1em;gap:.65em}\n .duoTitle{padding:.38em 1em}\n .duoTitle h2{font-size:1.65em}\n .duoBox .primary,.duoAlt{min-height:34px;padding:.4em 1em}\n .duoMap{min-height:4.7em;padding:.65em 1em}\n .duoMap select{font-size:14px;padding:.36em}\n .intro #partyInfo,.duoFoot{padding:.55em 1em}\n .duoSlot{padding:.59em .85em}\n .hostIntro h3{font-size:2.06em}\n #play .netEnter{height:max(38px,4.1rem);padding:0 1.25rem}\n #play .start{gap:1rem}\n #play #prize{display:none}\n}\n@media(max-height:350px){\n #party{padding-block:0}\n .duoTitle{padding:.1em 1em}\n .duoMap{min-height:0;padding:.35em .6em}\n .duoSplit>div,.duoSplit>form,.duoNote{padding:.64em .8em;gap:.43em}\n .duoModes button,.duoDiff button,.duoRule{min-height:28px}\n .duoSlot{padding:.36em .65em}\n .duoFoot{padding:.36em 1em}\n .duoLinks{gap:.4em}\n .duoBox p{font-size:11px}\n #play .netEnter{height:35px}\n}\n@media(max-width:550px){\n .duoSplit,.intro .duoSplit{grid-template-columns:1fr}\n .duoTitle .overline{display:none}\n .duoFoot .primary{min-width:0}\n}\n@media(max-width:680px){\n #play .netEnter{padding:0 1rem}\n #play .netEnter .icon{display:none}\n}\n";document.head.append(style)
 // No account or game progress is transmitted. Only rendezvous uses PeerServer.
 // BroadcastChannel also supports two windows on the same origin, including offline.
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -46,6 +46,7 @@ class DuoLink {
  constructor(host,code,receive,status,lost){
   this.host=host;this.code=code;this.receive=receive;this.status=status;this.lost=lost
   this.uid=roomKey(16);this.id='cs3-duo-1-'+code
+  this.away=document.hidden;this.remoteAway=false
   this.last=Date.now()
   this.timer=setInterval(()=>this.pulse(),2000)
  }
@@ -125,7 +126,15 @@ class DuoLink {
  }
  bind(send,route){
   this.sendRaw=send;this.last=Date.now();this.route=route
-  if(!this.host)this.send({t:'hello',v:1})
+  if(!this.host)this.send({t:'hello',v:1,confirm:true})
+  if(this.away)this.send({t:'presence',away:true})
+ }
+ setAway(away){
+  if(this.closed||this.away===away)return
+  this.away=away
+  // Give queued messages a chance to arrive before the first post-sleep ping.
+  this.last=Date.now()
+  this.send({t:'presence',away})
  }
  input(m){
   if(this.closed||!m||typeof m.t!=='string')return
@@ -133,19 +142,28 @@ class DuoLink {
   if(m.t==='ping'){this.send({t:'pong',at:m.at});return}
   if(m.t==='pong'){this.ping=clamp(Date.now()-m.at,0,9999)|0;return}
   if(m.t==='bye')return this.fail('Второй игрок вышел из лобби.')
+  if(m.t==='presence'&&typeof m.away==='boolean')this.remoteAway=m.away
   this.receive(m)
  }
  pulse(){
   const elapsed=Date.now()-this.last
   if(this.sendRaw){
-   if(elapsed>35000)return this.fail('Игрок не отвечает. Проверьте связь и создайте лобби заново.')
+   // Background tabs can suspend timers. A real leave/closed channel is
+   // handled by bye, onclose or onerror, independently of this watchdog.
+   if(elapsed>35000&&!this.away&&!this.remoteAway&&!document.hidden)return this.fail('Игрок не отвечает. Проверьте связь и создайте лобби заново.')
    this.send({t:'ping',at:Date.now()})
   }else if(!this.host&&elapsed>26000&&!this.pc)this.fail('Не удалось подключиться. Проверьте код или попробуйте ручное соединение.')
   else if(this.host&&elapsed>12000&&!this.peer?.open&&!this.pc)this.offline()
  }
  send(m){
   if(!this.sendRaw||this.closed)return
-  if((m.t==='frame'||m.t==='move')&&(this.socket?.dataChannel||this.dc)?.bufferedAmount>32000)return
+  if(m.t==='frame'||m.t==='move'){
+   if((this.socket?.dataChannel||this.dc)?.bufferedAmount>32000)return
+   if(this.remoteAway&&Date.now()-this.last>4500){
+    if(Date.now()<(this.nextIdlePacket||0))return
+    this.nextIdlePacket=Date.now()+1000
+   }
+  }
   try{this.sendRaw(m)}catch{this.fail('Потеряно соединение с игроком.')}
  }
  fail(message){
@@ -364,10 +382,11 @@ class DuoMatch{
     caption('Союзник '+other.hp,x,y,13,'#6cffe1')
    }
   }
-  if(!this.duel){
-   const txt=other.hp>0?'Напарник  '+other.hp+' HP':'Напарник  '+Math.ceil(other.revive)+' с'
-   const badge=$('#moneyHUD')
-   badge.hidden=false
+  const badge=$('#moneyHUD')
+  badge.hidden=this.duel&&!this.remotePaused
+  if(!badge.hidden){
+   const txt=this.remotePaused?(this.duel?'Соперник':'Напарник')+'  ·  Пауза':
+    other.hp>0?'Напарник  '+other.hp+' HP':'Напарник  '+Math.ceil(other.revive)+' с'
    if(badge.textContent!==txt)badge.textContent=txt
   }
  }
@@ -418,7 +437,7 @@ class DuoMatch{
  }
  // The host computes intersections, health, time, objectives and results for both players.
  shot(dir){
-  if(this.stage!=='live'||this.g.p.hp<=0)return
+  if(this.localPaused||this.stage!=='live'||this.g.p.hp<=0)return
   const g=this.g
   if(this.host)this.trace(0,g.slot,dir)
   else this.send('shot',{slot:g.slot,dir:dir.toArray(),p:posePacket(g.p)})
@@ -480,24 +499,70 @@ class DuoMatch{
   this.send('finish',report);this.done(report)
  }
  done(report){
-  this.stage='done';this.room.match=null
+  this.dispose();this.room.match=null
+  this.room.link.setAway(document.hidden)
   const [a,b]=report.points,title=report.winner===-1?'Ничья':report.winner===this.side||report.winner===2?'Победа':'Поражение'
   this.room.result=title+'  ·  '+(this.duel?'Счёт '+(this.host?a:b)+' ∶ '+(this.host?b:a):'Устранено '+(a+b)+'  ·  Ваших '+(this.host?a:b))
   this.room.ready=false
   showRoomAfterGame()
  }
+ dispose(){
+  this.stage='done'
+  clearInterval(this.idleTimer)
+  clearTimeout(this.loadTimer)
+ }
  pause(on,remote=false){
   if(this.stage==='done')return
-  if(remote)this.remotePaused=on
-  else{this.localPaused=on;this.send('pause',{on})}
-  if(!this.ready)return
-  if(this.localPaused||this.remotePaused){
-   if(mode==='game'){mode='duoPause';release()}
-   showDuoPause(this)
-  }else if(mode==='duoPause'){
-   hideParty();mode='game';resetKeys();capture();lastTime=performance.now()
-   this.lastMotion=lastTime;frame=requestAnimationFrame(runFrame)
+  const now=performance.now()
+  if(remote){
+   if(this.remotePaused===on)return
+   this.remotePaused=on
+   this.lastMotion=this.idleAt=now
+   this.allowance=1.5
+   if(this.localPaused)this.pauseInfo()
+   return
   }
+  if(!this.ready||this.localPaused===on||(!on&&document.hidden))return
+  this.localPaused=on
+  const g=this.g,p=g.p
+  if(on){
+   tickProfile(g,true)
+   mode='duoPause';release()
+   p.queue=p.vx=p.vz=p.vy=g.speed=0
+   // Settle a jump on the ground or the crate under the player.
+   p.height=g.blockers.reduce((h,b)=>b.climb&&b.h<=p.height+.01&&p.x>b.x0-.34&&p.x<b.x1+.34&&p.z>b.z0-.34&&p.z<b.z1+.34?Math.max(h,b.h):h,0)
+   p.y=1.58+p.height-.56*p.crouch
+   if(this.stage==='live'&&p.hp>0)this.packet()
+   if(this.stage==='done')return
+   showDuoPause(this);this.pauseInfo()
+   this.idleAt=now
+   if(this.host)this.idleTimer=setInterval(()=>this.idleTick(),40)
+  }else{
+   clearInterval(this.idleTimer)
+   hideParty();mode='game';resetKeys();capture()
+   g.activeSince=lastTime=now;this.nextPacket=0
+   frame=requestAnimationFrame(runFrame)
+  }
+  this.room.link.setAway(on)
+  this.send('pause',{on})
+ }
+ pauseInfo(){
+  const el=$('#duoPauseInfo')
+  if(!el)return
+  const status=this.remotePaused?'Оба на паузе. Таймер остановлен.':'Матч продолжается. Ваш персонаж стоит на месте и может получать урон.'
+  if(el.textContent!==status)el.textContent=status
+  const stats=$('#duoPauseStats')
+  const text=places[this.map]+'   ·   '+(this.duel?'Раунд '+this.round+'/8':labels[this.mission])+'   ·   '+tm(Math.ceil(this.remaining()))+'   ·   '+this.g.p.hp+' HP'
+  if(stats.textContent!==text)stats.textContent=text
+ }
+ // The host still owns time, bots and scoring. No RAF or rendering is needed
+ // while the menu is up. Peer input also drives this clock in throttled tabs.
+ idleTick(){
+  if(!this.localPaused||!this.host||this.remotePaused||this.stage==='done'||this.g!==game)return
+  const now=performance.now(),dt=(now-this.idleAt)/1000
+  if(dt<.024)return
+  this.idleAt=now
+  this.update(Math.min(dt,1.25),now)
  }
  remoteMove(p){
   if(!validPose(p)||!this.other.hp||p[6]!==this.other.life||this.stage!=='live')return false
@@ -547,12 +612,14 @@ class DuoMatch{
   if(m.t==='loaded'&&this.host){this.peerLoaded=true;this.tryStart();return}
   if(m.t==='pause'&&typeof m.on==='boolean'){this.pause(m.on,true);return}
   if(!this.ready)return
+  if(this.host&&this.localPaused)this.idleTick()
+  if(this.stage==='done')return
   if(!this.host&&m.t==='round'&&m.r===this.round+1&&m.r<=8&&isVector(m.score,2)){
    this.score=m.score;this.startRound(m.r);return
   }
   if(m.r!==this.round)return
   if(this.host){
-   if(this.stage!=='live'||mode!=='game')return
+   if(this.stage!=='live'||this.remotePaused)return
    if(m.t==='move')this.remoteMove(m.p)
    if(m.t!=='shot'||!Number.isInteger(m.slot)||m.slot<0||m.slot>2||!isVector(m.dir,3)||!this.remoteMove(m.p))return
    const dir=v3(...m.dir),p=this.other
@@ -565,7 +632,7 @@ class DuoMatch{
   }
   const g=this.g
   switch(m.t){
-   case 'frame':this.sync(m);break
+   case 'frame':this.sync(m);if(this.localPaused)this.pauseInfo();break
    case 'live':
     if(this.stage==='count'){this.stage='live';resetKeys();notifyGame('В бой!',.65)}
     break
@@ -588,8 +655,7 @@ class DuoMatch{
  }
  update(dt,now){
   const g=this.g
-  if(this.stage==='loading')return
-  if(this.remotePaused){this.pause(true,true);return}
+  if(this.stage==='loading'||this.stage==='done'||(this.localPaused&&this.remotePaused))return
   if(this.stage==='count'||this.stage==='break'){
    this.wait-=dt
    if(this.host&&this.wait<=0){
@@ -601,30 +667,34 @@ class DuoMatch{
   }else if(this.stage==='live'){
    const n=Math.ceil(dt/.025),step=dt/n
    for(let j=0;j<n;j++){
-    if(g.p.hp>0)playerTick(step)
+    if(this.localPaused)g.time+=step
+    else if(g.p.hp>0)playerTick(step)
     else{
      g.time+=step;g.hands.visible=false
      g.cam.position.set(this.other.x,this.other.y,this.other.z)
      g.cam.rotation.set(this.other.pitch,-this.other.yaw,0,'YXZ')
      g.cam.updateMatrixWorld()
     }
-    if(this.stage!=='live'||mode!=='game')break
+    if(this.stage!=='live'||game!==g)break
     if(this.host){
      if(this.duel){
       if(this.remaining()<=0){this.roundOver(-1);break}
      }else{
       this.revive(step);objective(step)
-      if(mode!=='game')return
+      if(game!==g)return
       botTick(step)
-      if(mode!=='game')return
+      if(game!==g)return
      }
     }
    }
   }
-  if(mode!=='game')return
-  animatePeer(g,this.other,dt,true)
-  this.other.root.visible=this.other.hp>0&&(g.p.hp>0||this.duel)
-  if(!this.host)for(const b of g.bots)animatePeer(g,b,dt,false)
+  if(game!==g)return
+  if(this.localPaused)this.pauseInfo()
+  else{
+   animatePeer(g,this.other,dt,true)
+   this.other.root.visible=this.other.hp>0&&(g.p.hp>0||this.duel)
+   if(!this.host)for(const b of g.bots)animatePeer(g,b,dt,false)
+  }
   if(now>=this.nextPacket){
    this.nextPacket=now+1000/26
    if(this.host||this.stage==='live'&&g.p.hp>0)this.packet()
@@ -643,13 +713,52 @@ const gear=()=>[data.equip,data.pistol,data.knife]
 const validGear=a=>Array.isArray(a)&&a.length===3&&a.every((id,i)=>Number.isInteger(id)&&id>=0&&items[id]&&itemCat(id)===[0,3,2][i]&&(i===2||gunIndex(id)>=0))
 const validSettings=s=>s&&[s.kind,s.map,s.diff,s.rev].every(Number.isInteger)&&s.kind>=0&&s.kind<=3&&s.map>=0&&s.map<places.length&&s.diff>=0&&s.diff<3&&s.rev>0
 const info=txt=>{const el=$('#partyInfo');if(el)el.textContent=txt}
+const roomTab=$('#lobby nav [data-tab="play"]')
+function updateRoomTab(){
+ const r=room?.browsing?room:null
+ roomTab.classList.toggle('duoReturn',!!r)
+ roomTab.classList.toggle('partnerReady',!!r?.ready)
+ roomTab.textContent=r?'Лобби '+(r.joined?'2':'1')+'/2':'Играть'
+ if(r)roomTab.title=r.ready?'Игрок готов · Вернуться в лобби':'Вернуться в лобби'
+ else roomTab.removeAttribute('title')
+}
+function browse(name){
+ const r=room
+ if(!r||r.match||r.pending||r.manual||(!r.host&&!r.joined))return
+ r.browsing=true
+ if(!r.host&&r.ready){
+  r.ready=false
+  r.link.send({t:'ready',rev:r.settings.rev,ready:false,gear:gear()})
+ }
+ if(r.joined)r.link.send({t:'menu',on:true})
+ if(room!==r)return
+ hideParty();mode='lobby';updateRoomTab();switchTab(name)
+}
+function returnToRoom(){
+ const r=room
+ if(!r?.browsing)return false
+ r.browsing=false
+ stopView();closePanel();switchTab('home');updateRoomTab()
+ mode='duoLobby'
+ if(r.joined)r.link.send({t:'menu',on:false})
+ drawRoom()
+ return true
+}
 function hideParty(){
- page.hidden=true;page.replaceChildren()
+ page.hidden=true;page.replaceChildren();$('#lobby').inert=false
 }
 function sheet(title,content,cl='',map=data.map){
  page.style.setProperty('--place','var(--loc'+map+')')
- page.hidden=false
- page.innerHTML=`<div class="duoBox ${cl}"><div class="duoTitle">${tag('CS3  /  Сетевая игра')}<h2>${title}</h2><button class="ico" data-party="leave" aria-label="Выйти из лобби">${icon('x')}</button></div>${content}</div>`
+ page.hidden=false;$('#lobby').inert=true
+ const pause=mode==='duoPause',inRoom=cl==='duoRoom'
+ const links=inRoom?`<div class="duoNav" role="group" aria-label="Открыть без выхода из лобби">
+  <button data-party="browse" data-value="armory">${icon('box')} Инвентарь</button>
+  <button data-party="browse" data-value="loadout">${icon('gun')} Снаряжение</button>
+  <button data-party="browse" data-value="shop">${icon('shop')} Магазин</button>
+  <button data-party="browse" data-value="home" aria-label="Свернуть лобби" title="Свернуть лобби">${icon('less')}</button>
+ </div>`:''
+ const exit=pause?'Закрыть паузу':'Выйти из лобби'
+ page.innerHTML=`<div class="duoBox ${cl}"><div class="duoTitle">${inRoom?'':tag('CS3  /  Сетевая игра')}<h2>${title}</h2>${links}<button class="ico" data-party="${pause?'closePause':'leave'}" aria-label="${exit}" title="${exit}">${icon('x')}</button></div>${content}</div>`
 }
 function menu(message='',code=''){
  mode='duoLobby'
@@ -676,7 +785,15 @@ function menu(message='',code=''){
 }
 function closeRoom(message=''){
  const r=room;room=null
+ r?.match?.dispose();updateRoomTab()
  r?.link.close()
+ if(r?.browsing){
+  if(tab==='home')drawHome()
+  const shortcut=$('.kitFooter [data-tab="play"]')
+  if(shortcut)shortcut.innerHTML='К миссиям '+icon('go')
+  if(message)toast(message)
+  return
+ }
  if(game?.duo||mode==='duoPause'){release();cleanup();screenGame.hidden=true;$('#lobby').hidden=false}
  mode='lobby';hideParty();closePanel();series=null
  if(tab!=='home'&&tab!=='play')switchTab('home')
@@ -688,8 +805,9 @@ function showRoomAfterGame(){
 }
 function showDuoPause(match){
  sheet('Пауза',`<div class="duoNote">
-  <p>${match.remotePaused?'Второй игрок приостановил матч.':'Пауза действует для обоих игроков.'}</p>
-  ${match.localPaused?'<button class="primary" data-party="resume">Продолжить</button>':''}
+  <strong id="duoPauseStats"></strong>
+  <p id="duoPauseInfo"></p>
+  <button class="primary" data-party="resume">Продолжить ${icon('go')}</button>
   <button class="duoAlt" data-party="leave">Выйти из матча</button>
  </div>`,'pauseBox',match.map)
 }
@@ -711,28 +829,49 @@ function welcome(){
 function receive(r,m){
  if(r.match){r.match.receive(m);return}
  if(r.host&&m.t==='hello'&&m.v===1&&!r.joined){
-  r.joined=true;r.manual=false;r.ready=false;welcome();drawRoom();return
+  r.joined=true;r.manual=false;r.ready=false;r.confirm=!!m.confirm
+  welcome()
+  if(r.browsing){r.link.send({t:'menu',on:true});toast('Игрок подключился к лобби')}
+  drawRoom();return
  }
  if(!r.host&&m.t==='welcome'&&m.v===1&&validSettings(m.s)&&validGear(m.gear)){
+  if(r.browsing)toast('Ведущий изменил настройки матча')
   r.joined=true;r.manual=false;r.settings=m.s;r.peerGear=m.gear;r.ready=false;r.result=''
   drawRoom();return
  }
  if(!r.joined)return
+ if(m.t==='menu'&&typeof m.on==='boolean'){r.remoteMenu=m.on;drawRoom();return}
+ if(m.t==='presence'){drawRoom();return}
  if(r.host&&m.t==='ready'&&r.settings.rev===m.rev&&validGear(m.gear)){
+  if(r.browsing&&m.ready)toast('Игрок готов. Вернитесь в лобби, чтобы начать матч.')
+  if(!m.ready)r.pending=null
   r.ready=m.ready===true;r.peerGear=m.gear;drawRoom();return
  }
- if(!r.host&&m.t==='start'&&m.rev===r.settings.rev&&r.ready&&validKey(String(m.id))){
+ if(r.host&&m.t==='acceptStart'&&r.pending&&m.id===r.pending&&validGear(m.gear)){
+  r.peerGear=m.gear;r.pending=null
   launchMatch(m.id)
+  return
+ }
+ if(!r.host&&m.t==='start'&&m.rev===r.settings.rev&&typeof m.id==='string'&&validKey(m.id)){
+  // A ready guest may have just opened the inventory while start was in flight.
+  if(!r.ready||r.browsing||r.link.away){
+   r.ready=false;r.link.send({t:'ready',rev:r.settings.rev,ready:false,gear:gear()});drawRoom();return
+  }
+  if(validGear(m.gear))r.peerGear=m.gear
+  if(m.confirm)r.link.send({t:'acceptStart',id:m.id,gear:gear()})
+  if(room===r)launchMatch(m.id)
  }
 }
 function drawRoom(){
  const r=room
  if(!r||r.match)return
+ if(r.browsing){updateRoomTab();return}
  if(!r.host&&!r.joined){
   sheet('Вход в лобби',`<div class="duoNote"><strong class="bigKey">${r.code}</strong><p id="partyInfo" role="status"></p><button class="duoAlt" data-party="cancel">Отмена</button></div>`,'pauseBox')
   info(r.message);return
  }
- const s=r.settings,duel=s.kind===3,disabled=r.host?'':'disabled'
+ const s=r.settings,duel=s.kind===3,disabled=r.host&&!r.pending?'':'disabled'
+ const peerStatus=r.link.remoteAway?'Свернул игру':r.remoteMenu?'В меню':''
  const description=[
   'Устраните '+[10,16,24][s.diff]+' противников за 3 минуты.',
   'Удерживайте точки A и B по '+(3+s.diff)+' с.',
@@ -746,8 +885,8 @@ function drawRoom(){
   <div class="teamList">
    <div class="lobbyKey"><div><span class="label">Код лобби</span><strong class="bigKey">${r.code||'Напрямую'}</strong></div>
     ${r.code?'<button class="duoAlt" data-party="copy" aria-label="Скопировать код">Копировать</button>':''}</div>
-   ${slot(0,'Ведущий','В лобби',true)}
-   ${slot(1,'Игрок 2',!r.joined?'Ждём подключения':r.ready?'Готов':'В лобби',r.ready)}
+   ${slot(0,'Ведущий',!r.host&&peerStatus||'В лобби',r.host||!peerStatus)}
+   ${slot(1,'Игрок 2',!r.joined?'Ждём подключения':r.host&&peerStatus||(r.ready?'Готов':'В лобби'),r.ready&&(!r.host||!peerStatus))}
    <div class="duoLinks">${!r.joined&&r.host?((WEB_GAME?'<button class="duoText" data-party="invite">Копировать ссылку</button>':'')+'<button class="duoText" data-party="manual">Вручную</button>'):'<span class="netBadge">● '+r.link.route+'</span>'+ (duel?'1 против 1':'2 против ботов')}</div>
   </div>
   <div class="matchSetup">
@@ -761,10 +900,11 @@ function drawRoom(){
   </div>
  </div><div class="duoFoot">
   <div role="status" id="partyInfo"></div>
-  <button class="primary" data-party="ready" ${r.host&&!r.ready?'disabled':''}>${start} ${icon('go')}</button>
+  <button class="primary" data-party="ready" ${r.host&&(!r.ready||peerStatus||r.pending)?'disabled':''}>${start} ${icon('go')}</button>
  </div>`,'duoRoom',s.map)
  $('#duoMap').onchange=e=>changeSetup('map',+e.target.value)
- info(r.result||(!r.joined?r.message:r.host?(r.ready?'Оба игрока готовы':'Ждём готовности второго игрока'):r.ready?'Ждём старта матча':'Настройки матча выбирает ведущий'))
+ if(r.pending)for(const b of page.querySelectorAll('.duoNav button'))b.disabled=true
+ info(r.pending?'Ждём подтверждения старта…':r.result||(!r.joined?r.message:r.host?(peerStatus?'Ждём возвращения второго игрока':r.ready?'Оба игрока готовы':'Ждём готовности второго игрока'):r.ready?'Ждём старта матча':'Настройки матча выбирает ведущий'))
 }
 function changeSetup(key,value){
  const r=room
@@ -783,20 +923,27 @@ function launchMatch(id){
  mode='duoLoading'
  try{startGame(true)}catch{closeRoom('Не удалось загрузить карту. Попробуйте ещё раз.');return}
  if(mode==='lobby'&&!game){closeRoom('Не удалось включить WebGL. Проверьте аппаратное ускорение.');return}
- setTimeout(()=>{
-  if(room===r&&r.match===match&&match.stage==='loading')closeRoom('Второй игрок не загрузил карту. Создайте лобби заново.')
- },32000)
+ const checkLoad=()=>{
+  if(room!==r||r.match!==match||match.stage!=='loading')return
+  if(r.link.remoteAway||r.link.away){match.loadTimer=setTimeout(checkLoad,32000);return}
+  closeRoom('Второй игрок не загрузил карту. Создайте лобби заново.')
+ }
+ match.loadTimer=setTimeout(checkLoad,32000)
+ if(document.hidden&&match.ready)match.pause(true)
 }
 function toggleReady(){
  const r=room
- if(!r?.joined||r.match)return
+ if(!r?.joined||r.match||r.browsing||r.pending)return
  if(!r.host){
   r.ready=!r.ready;r.result=''
   r.link.send({t:'ready',rev:r.settings.rev,ready:r.ready,gear:gear()});drawRoom()
- }else if(r.ready&&r.peerGear){
+ }else if(r.ready&&r.peerGear&&!r.remoteMenu&&!r.link.remoteAway){
   const id=roomKey()
-  r.link.send({t:'start',rev:r.settings.rev,id})
-  launchMatch(id)
+  if(r.confirm)r.pending=id
+  r.link.send({t:'start',rev:r.settings.rev,id,gear:gear(),confirm:r.confirm})
+  if(room!==r)return
+  if(r.confirm)drawRoom()
+  else launchMatch(id)
  }
 }
 async function copyText(str,success){
@@ -841,7 +988,8 @@ async function makeSignal(value){
 }
 function action(d,b){
  switch(d.party){
-  case 'open':if(mode==='lobby'){stopView();menu()}break
+  case 'open':if(mode==='lobby'&&!returnToRoom()){stopView();menu()}break
+  case 'browse':browse(d.value);break
   case 'create':connect(true,roomKey());break
   case 'leave':closeRoom();break
   case 'cancel':closeRoom();menu();break
@@ -854,7 +1002,7 @@ function action(d,b){
   }
   case 'diff':case 'kind':changeSetup(d.party,+d.value);break
   case 'ready':toggleReady();break
-  case 'resume':room?.match?.pause(false);break
+  case 'closePause':case 'resume':room?.match?.pause(false);break
   case 'directJoin':connect(false,'',true);break
   case 'manual':direct();break
   case 'accept':{
@@ -866,15 +1014,28 @@ function action(d,b){
  }
 }
 window.cs3Duo={
- action,
+ action,returnToRoom,
+ get browsing(){return !!room?.browsing},
  get starting(){return room?.match?.stage==='loading'?room.match:null},
  back(){
   if(mode==='duoPause'){room.match.pause(false);return true}
   if(mode!=='duoLobby')return false
+  if(room&&!room.manual&&(room.host||room.joined)){browse('home');return true}
   closeRoom();return true
  }
 }
-window.addEventListener('pagehide',()=>{if(room)closeRoom()})
+// Hiding a tab (including the back-forward cache) is not an explicit exit.
+function background(hidden){
+ const r=room
+ if(!r)return
+ if(hidden&&mode==='game')pauseGame()
+ r.link.setAway(hidden||!!r.match?.localPaused)
+}
+window.addEventListener('pagehide',()=>background(true))
+window.addEventListener('pageshow',()=>background(document.hidden))
+document.addEventListener('visibilitychange',()=>background(document.hidden))
+document.addEventListener('freeze',()=>background(true))
+document.addEventListener('resume',()=>background(document.hidden))
 const invite=location.hash.match(/^#room=([A-HJ-NP-Z2-9]{8})$/)
 if(invite){
  const phone=matchMedia('(pointer:coarse)').matches

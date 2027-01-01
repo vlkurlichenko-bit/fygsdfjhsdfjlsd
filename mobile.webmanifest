@@ -11,12 +11,12 @@
   "background_color": "#131121",
   "icons": [
     {
-      "src": "cs3-192.png",
+      "src": "cs3-192.png?v=2",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "cs3-512.png",
+      "src": "cs3-512.png?v=2",
       "type": "image/png",
       "sizes": "512x512"
     }
