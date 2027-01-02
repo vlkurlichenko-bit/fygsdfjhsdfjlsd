@@ -79,14 +79,10 @@ body.other #horizons{filter:blur(.4rem);transform:scale(1.02)}body.other #roster
 #panel label{display:grid;grid-template-columns:12rem 1fr 3rem;gap:.8rem;align-items:center;margin:1.1rem 0;color:var(--pale)}input{accent-color:var(--gold);cursor:pointer}select{font:inherit;background:#141b23;color:white;border:1px solid var(--faint);border-radius:.15rem;padding:.38rem .74rem;grid-column:span 2}
 #panel section{display:grid;grid-template-columns:1fr 1fr;gap:.78rem 2rem;border-top:1px solid var(--faint);padding-top:1.3rem;margin:1.38rem 0;font-size:.93rem;color:#c4cdda}#panel section div{display:flex;justify-content:space-between;align-items:center;gap:.5rem}kbd{font:600 .85rem golos;color:#f4f7fb;border:1px solid #73839880;padding:.19rem .55rem;border-radius:.22rem;background:#1a222e}
 #toast{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);z-index:30;background:#151e29f5;border:1px solid #f9bf4c9c;color:#ffce6b;font-size:1rem;font-weight:600;padding:1rem 2rem;box-shadow:0 .6rem 2.5rem #0006;pointer-events:none}
-#battle{cursor:none}#hud{width:100%;height:100%}#vignette{opacity:0;background:radial-gradient(ellipse at center,transparent 38%,#e6382847 72%,#c00c06ce)}.hudtop,#health,#ammo,#notice,#feed,#reload,#help{position:absolute;pointer-events:none;text-shadow:0 1px 4px #0009}
-.hudtop,#notice,#reload,#help{left:50%;transform:translateX(-50%);text-align:center}.hudtop{top:2.7vh}#clock,#health,#ammo,#objective,#notice,#help{background:#0b121bd9;padding:.6rem 1.25rem;border-radius:.22rem;backdrop-filter:blur(4px)}
-#clock{display:inline-block;font:700 1.66rem/1.1 oswald;color:white;letter-spacing:.05em;padding:.35rem 1.38rem .5rem;border-radius:.22rem .22rem 0 0;border-top:.17rem solid var(--gold)}#objective{font-size:.93rem;font-weight:600;letter-spacing:.04em}
-#notice{top:18vh;font-weight:700;font-size:1.17rem;color:var(--gold)}#reload{top:61vh;font-size:.93rem;color:white;font-weight:700}#help{bottom:4vh;font-size:.86rem;color:#dee7ef;white-space:nowrap}
-#health,#ammo{bottom:3.5vh;font:700 2.3rem/1.2 oswald;min-height:4.3rem;display:flex;align-items:center;gap:.87rem}#health{left:3vw}#health .icon{color:#87e8b6;width:.85em}#health div{width:6.7rem;height:.47rem;background:#ffffff38}#health b{height:100%;background:#76e5af;display:block}#ammo{right:3vw;flex-direction:row;gap:1.55rem}#ammo b{color:#c0ccda;font:600 .9rem golos}#ammo span{font-size:1.2rem;color:#b2c2d4;margin-left:.32rem}#feed{top:3.2vh;right:2.2vw;display:flex;align-items:flex-end;flex-direction:column;gap:.38rem}#feed div{background:#0b131edb;border-right:3px solid var(--gold);padding:.53rem 1rem;font-size:.87rem}
+#battle{cursor:none}#hud{width:100%;height:100%}#vignette{opacity:0;background:radial-gradient(ellipse at center,transparent 38%,#e6382847 72%,#c00c06ce)}
 @media(min-aspect-ratio:21/10){html{--pad:8vw}.bottom{max-width:105rem}#brief{margin-bottom:3vh}}
 @media(max-aspect-ratio:3/2){html{--pad:4vw}.bottom{gap:1.8vw}#loadout .skin{font-size:.9rem}.shade{background:linear-gradient(0deg,#090e15 0%,#090e15d1 18%,transparent 40%),linear-gradient(90deg,#090f18f7,#0b111bbb 25%,transparent 66%)}}
-@media(max-width:900px){#logo{margin-right:3vw}nav{gap:1.25vw}nav button{font-size:.92rem}.utils{gap:1vw}.profile{min-width:auto}#difficulty button{padding:0 1rem}.full{display:none}.slot .skin{font-size:.75rem}#help{display:none}}
+@media(max-width:900px){#logo{margin-right:3vw}nav{gap:1.25vw}nav button{font-size:.92rem}.utils{gap:1vw}.profile{min-width:auto}#difficulty button{padding:0 1rem}.full{display:none}.slot .skin{font-size:.75rem}}
 #logo span{font-size:1.2em;transform:skew(-11deg);letter-spacing:-.05em}#logo em{color:var(--gold);font-style:normal}#edition{color:#b4bfca;letter-spacing:.08em;text-transform:uppercase;font-size:.81rem;margin-right:.45rem}.filter{text-transform:uppercase;color:#c5cfdc;font-weight:700;font-size:1.01rem;letter-spacing:.06em;padding:.6rem 1rem;border:1px solid var(--faint);border-radius:.19rem}.filter:hover,.filter.on{color:var(--gold);border-color:#ffbe38a1;background:#ffbc3111}.rarity{gap:1.1rem;flex-wrap:wrap}
 #shelf.dense:has(.slot:nth-child(10)){grid-template-columns:repeat(10,minmax(0,1fr))}
 #panel .primary[data-action="retry"]{white-space:nowrap;gap:.45rem;flex:1.2}
@@ -405,7 +401,6 @@ nav button.on{color:#ffcb54}nav button.on:after{left:15%;right:15%;height:3px}
 #play #loadout img{width:94%;height:70%}
 #play #loadout .skin span{white-space:normal;font-size:1.14rem}
 #play .label.rule{margin-bottom:1vh}
-#moneyHUD{position:absolute;top:2.7vh;left:calc(2.5rem + min(21vh,20vw));font-weight:650;font-size:.95rem;background:#0b141fd9;padding:.69rem 1rem;line-height:1.5;border-left:3px solid #ffbd3a;white-space:pre-line}
 #panel.purchaseTable{width:min(94vw,59rem);padding:1.75rem 2rem;background:linear-gradient(127deg,#243348,#0f1926 80%)}
 #panel.purchaseTable h3{font-size:2.14rem}
 #panel .econHead{margin:.5rem 0;display:flex;align-items:baseline;justify-content:space-between}
@@ -424,7 +419,6 @@ nav button.on{color:#ffcb54}nav button.on:after{left:15%;right:15%;height:3px}
 #panel .econGrid button.highlight:disabled{opacity:1}
 #panel .econGrid b{font-weight:700}
 #panel .econNote em{color:var(--gold);font-style:normal}
-#ammo b{max-width:35vw}
 @media(max-height:600px){#play h1{font-size:3.7rem}#play #brief{font-size:1rem}#play #difficulty button,#sidePick button{height:2.3rem}#play .start{margin-top:1vh}#play #start{height:3.1rem}}
 @media(max-aspect-ratio: 4/3){#missionTypes button{font-size:1.1rem}#play .bottom{grid-template-columns:1fr}#play .bottom section:last-child{display:none}.marketHead .shopSearch{width:11rem}.marketHead #sortSkin{width:12.75rem}.marketHead #setSkin{width:10rem}}
 
@@ -1049,11 +1043,25 @@ header nav button{padding-inline:1.04vw}
 <div id="scene"></div>
 <canvas id="hud"></canvas>
 <div id="vignette"></div>
-<div id="moneyHUD" hidden></div><div class="hudtop"><div id="clock"></div><div id="objective"></div></div>
-<div id="notice"></div><div id="reload"></div><div id="help"></div>
-<div id="health"><i data-icon="med"></i><span></span><div><b></b></div></div>
-<div id="ammo"><div><strong></strong><span></span></div><b></b></div>
-<div id="feed"></div>
+<div id="moneyHUD" hidden></div>
+<div class="hudtop">
+<div id="ctRoster" class="squad"></div>
+<div id="roundBoard">
+<div id="clock"></div>
+<div class="teamScore ct"><strong></strong><span></span></div>
+<div class="teamScore tt"><strong></strong><span></span></div>
+</div>
+<div id="tRoster" class="squad"></div>
+<div id="objective"></div>
+</div>
+<div id="notice"></div><div id="reload"></div>
+<div id="vitals">
+<div id="health"><i></i><div><span></span><b></b></div></div>
+<div id="teamBadge"></div>
+<div id="ammo"><strong></strong><span></span></div>
+</div>
+<div id="weaponRack"></div>
+<div id="feed" class="killFeed" role="log" aria-label="Лента убийств"></div>
 </section>
 <div id="overlay" hidden><section id="panel"></section></div>
 <div id="toast" hidden></div>
@@ -3012,7 +3020,6 @@ const indexEye=v3(-.048,.022,-.046),spinEye=v3(-.055,.069,-.047)
 function ringContact(hand){
 return indexEye.clone().lerp(spinEye,hand.userData.shell.morphTargetInfluences[0])
 }
-const wristContact=v3(0,-.078,-.003)
 const gripSlant=.368
 function gloveCut(it){
 return it.class==='Спортивные перчатки'?'sport':it.class==='Перчатки спецназа'?'special':'standard'
@@ -3061,7 +3068,7 @@ const x=cx+w*soft(s,sport?.83:.79)-7.7*saddle,back=c>0
 let height=0,shade=.98
 const distal=clamp((y+5)/46,0,1)
 const Y=y-distal*(2.5*s+5*s*s+2.5*Math.max(0,s))
-const S=3+u*1018,V=505-(y+65)*4.23
+const S=3+u*1018,V=Math.min(510,505-(y+65)*4.23)
 if(back){
 const puff=bell(y-28,16)
 for(const k of knuckles){
@@ -3158,7 +3165,7 @@ const sweep=top*(sport?3.7*s-2.8*c:spec?-3.6*c+2.9*s:5.4*s)
 const shorten=(plain?.096:sport?.21:.135)*Math.max(0,-y-48)
 const w=field(1)+(folds+delta-1.6)*top,h=field(2)+(folds+delta*.84-.95)*top
 const rim=i<4
-return [w*soft(s,.84),y+sweep+shorten,h*soft(c,.85)-3,u*1024,
+return [w*soft(s,.84),y+sweep+shorten,h*soft(c,.85)-3,3+u*1018,
 rim?1019:1019-177*(i-4)/18,rim?.22+i*.139:.96-.31*Math.abs(i/11-1)**5-.16*bell(y+86,1.35)]
 }
 loft(cuff.length-1,72,(t,i)=>(s,c,u)=>cuffPoint(u,i))
@@ -3318,6 +3325,9 @@ thumb[j][2]+=release*(j-1)*1.25
 }
 digit(4,pose?.thumb||thumb,15.8,true)
 const g=new T.BufferGeometry()
+
+
+g.userData.cuffY=cuffPoint(.25,2)[1]*.001
 for(const [name,arr,sz] of [['position',vertices,3],['uv',uv,2],['color',ao,3]])g.setAttribute(name,new T.Float32BufferAttribute(arr,sz))
 g.setIndex(indices);g.computeVertexNormals()
 const normal=g.attributes.normal
@@ -3341,8 +3351,8 @@ shell.scale.x=side;p.add(shell)
 p.userData={shell,mode,side,cut}
 if(withSleeve){
 const coat=p.userData.coat=coatSleeve(side,true)
-coat.position.copy(wristContact)
-coat.scale.set(1.115,1,1.055)
+coat.position.set(0,g.userData.cuffY,-.003)
+coat.rotation.z=PI
 poseCoat(coat,v3(side*.176,-.7,.176))
 p.add(coat)
 }
@@ -3427,9 +3437,10 @@ shininess:10,specular:0x101119,side:T.DoubleSide})
 }
 function coatSleeve(side,raised=false){
 const sleeve=group(),mat=sleeveCloth??=ripstopSleeve()
-const back=raised?.183:-.007
+const back=raised?.166:.010
 const rows=138,n=64,geo=new T.CylinderGeometry(1,1,1,n,rows,true)
 const {position,uv}=geo.attributes,colors=[],volume=[]
+const joints=new Uint8Array(position.count*4),weights=new Float32Array(position.count*4)
 const bell=(x,w)=>Math.exp(-((x/w)**2))
 
 const bands=[
@@ -3447,20 +3458,23 @@ let f,r,v,k,oval
 const seam=.006*Math.cos(2*w+.8)+.0027*Math.sin(3*w-1.6)+.0014*Math.cos(7*w)
 if(p<0){
 const t=j/(skinRows-1)
-f=mix(-.037,back-.006,t)
+
+
+f=raised?(j<5?[-.012,-.005,0,.002,.006][j]:mix(.006,back-.006,(j-4)/(skinRows-5))):mix(-.012,-.002,t)
 const h=Math.max(0,f)
 const swell=knifeEase(h,0,.395)
 const bone=bell(h-.055,.037)*Math.cos(2*w+.65)
 const sinew=bell(Math.sin(w+.42+.81*h),.24)
-r=.0334+.0125*swell+.0027*bone+.0014*sinew+.0012*Math.cos(w*3+.69+h)
-r*=.89+.11*knifeEase(t,0,.18)
-if(!raised)r*=.68
+r=.0344+.003*knifeEase(h,0,.115)+.011*swell+.0018*bone+.0014*sinew+.0012*Math.cos(w*3+.69+h)
+const free=knifeEase(f,-.002,.081)
+r=raised?mix(.033+.0014*knifeEase(f,0,.01),r,free):.023
+r*=.85+.15*knifeEase(f,-.012,0)
 v=raised?10+498*t:544
-k=(.54+.49*knifeEase(h,-.019,.063))*(1-.46*knifeEase(t,.909,1))*(.94+.07*Math.cos(3*w-2*h))
-oval=.825+.085*swell
+k=(.31+.46*knifeEase(f,-.002,.013)+.26*free)*(1-.46*knifeEase(t,.909,1))*(.94+.07*Math.cos(3*w-2*h))
+oval=mix(.65,.825+.085*swell,free)
 }else if(p<bands.length){
 [f,r,v,k]=bands[p]
-f+=back+seam;r+=(raised?.009:0)+.0012*Math.sin(5*w+11*f)+.001*Math.cos(3*w)
+f+=back+seam*(raised?1:.27+.73*knifeEase(p,2,9));r+=(raised?.009:0)+.0012*Math.sin(5*w+11*f)+.001*Math.cos(3*w)
 k*=.97+.052*Math.sin(5*w+5*f)
 oval=.877
 }else{
@@ -3484,6 +3498,8 @@ oval=.88+.075*knifeEase(h,0,.29)
 
 const x=Math.sin(th)*r,z=Math.cos(th)*r*oval
 const gain=p<0?.29*knifeEase(f,0,.12):.61+.39*knifeEase(f-back,.018,.11)
+const move=knifeEase(f,.006,.094)
+joints[i*4+1]=1;weights[i*4]=1-move;weights[i*4+1]=move
 position.setXYZ(i,x,f,z)
 if(side<0)volume.push(x*gain,0,z*gain)
 uv.setXY(i,u+.019*Math.sin(f*13+1.9*side),1-v/1536)
@@ -3499,15 +3515,28 @@ if(side<0){
 geo.morphTargetsRelative=true
 geo.morphAttributes.position=[new T.Float32BufferAttribute(volume,3)]
 }
-const cloth=new T.Mesh(geo,mat)
+geo.setAttribute('skinIndex',new T.Uint8BufferAttribute(joints,4))
+geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4))
+const cloth=new T.SkinnedMesh(geo,mat),seat=new T.Bone(),elbow=new T.Bone()
+cloth.add(seat,elbow);cloth.bind(new T.Skeleton([seat,elbow]))
+seat.matrixAutoUpdate=false;cloth.frustumCulled=false
+geo.addEventListener('dispose',()=>cloth.skeleton.dispose())
 if(side<0)cloth.morphTargetInfluences[0]=.3
 sleeve.add(cloth)
 return sleeve
 }
 function poseCoat(arm,reach,roll=0){
-arm.scale.y=reach.length()
-arm.quaternion.setFromUnitVectors(v3(0,1,0),reach.normalize())
-if(roll)arm.rotateY(roll)
+
+
+
+const cloth=arm.children[0],up=v3(0,1,0)
+cloth.scale.y=clamp(reach.length(),.5,.86)
+reach.applyQuaternion(arm.quaternion.clone().invert()).normalize()
+const angle=.255*Math.tanh(2.8*up.angleTo(reach))
+cloth.quaternion.setFromAxisAngle(up.cross(reach).normalize(),angle).normalize()
+if(roll)cloth.rotateY(roll)
+cloth.updateMatrix()
+cloth.skeleton.bones[0].matrix.copy(cloth.matrix).invert().scale(cloth.scale)
 }
 
 
@@ -3515,7 +3544,7 @@ function bindWrist(hand,fit){
 const {shell,side}=hand.userData,geo=shell.geometry
 const pos=geo.attributes.position,indices=new Uint8Array(pos.count*4),weights=new Float32Array(pos.count*4)
 const bend=fit?.bend||((x,y,z)=>v3(x,y,z))
-const pivot=bend(0,-.038,-.003),end=bend(0,-.078,-.003)
+const y0=geo.userData.cuffY,pivot=bend(0,-.038,-.003),end=bend(0,y0,-.003)
 for(let i=0;i<pos.count;i++){
 const y=pos.getY(i)
 const w=i<(fit?.palmEnd??pos.count)?knifeEase(-y,.011,.061):0
@@ -3534,11 +3563,12 @@ mesh.add(palm,cuff);mesh.bind(new T.Skeleton([palm,cuff]))
 mesh.frustumCulled=false;mesh.scale.x=side
 hand.remove(shell);hand.add(mesh);hand.userData.shell=mesh
 geo.addEventListener('dispose',()=>mesh.skeleton.dispose())
-const dorsal=bend(0,-.078,.01).sub(bend(0,-.078,-.01)).normalize()
-return {hand,cuff,pivot,offset:end.sub(pivot),dorsal,frame:new T.Matrix4(),inverse:new T.Matrix4()}
+const dorsal=bend(0,y0,.01).sub(bend(0,y0,-.01)).normalize()
+const tangent=end.clone().sub(bend(0,y0+.01,-.003)).normalize()
+return {hand,cuff,pivot,offset:end.sub(pivot),dorsal,tangent,frame:new T.Matrix4(),inverse:new T.Matrix4()}
 }
 function followWrist(root,link,elbow,roll=0){
-const {arm,joint:{hand,cuff,pivot,offset,dorsal,frame,inverse}}=link
+const {arm,joint:{hand,cuff,pivot,offset,dorsal,tangent,frame,inverse}}=link
 
 frame.makeScale(hand.userData.side,1,1)
 for(let part=hand;part!==root;part=part.parent){
@@ -3552,18 +3582,13 @@ const a=offset.angleTo(toward)
 const flex=Math.min(.75*a,.74)*(1-knifeEase(a,2.4,PI))
 cuff.quaternion.setFromAxisAngle(axis.normalize(),flex)
 arm.position.copy(offset).applyQuaternion(cuff.quaternion).add(pivot).applyMatrix4(frame)
-const line=elbow.sub(arm.position),length=line.length()
-const tangent=offset.clone().applyQuaternion(cuff.quaternion).transformDirection(frame)
 
 
-const gap=tangent.angleTo(line)
-const swing=new T.Quaternion().setFromAxisAngle(axis.crossVectors(tangent,line).normalize(),.255*Math.tanh(2.8*gap))
-const y=tangent.applyQuaternion(swing)
-const z=dorsal.clone().applyQuaternion(cuff.quaternion).transformDirection(frame).applyQuaternion(swing)
+const y=tangent.clone().applyQuaternion(cuff.quaternion).transformDirection(frame)
+const z=dorsal.clone().applyQuaternion(cuff.quaternion).transformDirection(frame)
 const x=v3().crossVectors(y,z).normalize()
 arm.quaternion.setFromRotationMatrix(inverse.makeBasis(x,y,z.crossVectors(x,y)))
-arm.scale.y=clamp(length,.5,.86)
-if(roll)arm.rotateY(roll)
+poseCoat(arm,elbow.sub(arm.position),roll)
 }
 
 function gearView(id){
@@ -8787,7 +8812,7 @@ if(sand)for(let s of [-1,1])box(p,rock,cx+(horizontal?s:0),h+.38,cz+(horizontal?
 }
 }
 for(let [x,z,w,d,h,type] of layouts[index]){
-add(x,z,w,d,h);blockers.at(-1).climb=type===2
+add(x,z,w,d,h);blockers.at(-1).climb=type===2;blockers.at(-1).crate=type===2
 if(type===5||type===6){
 let silo=type===6
 kit.round(p,silo?0xe3e9ee:rock,x,h/2,z,w/2,h,silo?metal:stone)
@@ -10175,7 +10200,7 @@ let tag=g.planted?(g.attacking?'Удержите '+target:'Обезвредьт�
 if(g.botUse>0)tag=g.planted?'Противник обезвреживает · '+Math.ceil(5-g.botUse)+' с':'Установка на '+target
 if(canAct)tag=(g.attacking?'Установить':'Обезвредить')+'  ·  Зажмите E  '+(g.use?Math.floor(g.use/duration*100)+'%':'')
 $('#objective').textContent=tag
-$('#moneyHUD').textContent=sides[s.side]+'   '+s.won+' ∶ '+s.lost+'\n$'+fmt(s.cash)+'  ·  '+g.bots.length+' враг'+(g.bots.length===1?'':g.bots.length?'а':'ов')+(g.armor?'  ◆':'')
+const cash='$'+fmt(s.cash);if($('#moneyHUD').textContent!==cash)$('#moneyHUD').textContent=cash
 }
 function siteHud(g,cx,cy,s,q,caption){
 for(let [i,[x,z]] of zonePos.entries()){
@@ -10348,6 +10373,30 @@ function sight(x,z,y,pt){
 const a=v3(x,y,z),d=v3(pt.x-x,pt.y-y,pt.z-z)
 return firstWall(a,d)>.999
 }
+
+
+function traceShot(o,dir,knife,actors,limit){
+let distance=knife?2.45:limit,target=null,head=false
+const r=knife?.48:.31
+for(const b of actors){
+if(b.hp<=0)continue
+const {x,z}=b,base=b.height||0,h=1-.31*(b.crouch||0),bob=game.duo?0:b.body?.position.y||0
+let d=testBox(o,dir,x-r*.91,base+1.51*h+bob,z-r*.86,x+r*.91,base+2.02*h+bob,z+r*.86)
+if(d<distance){distance=d;target=b;head=true}
+d=testBox(o,dir,x-r-.03,base+.025,z-r*.82,x+r+.03,base+1.536*h+bob,z+r*.82)
+if(d<distance){distance=d;target=b;head=false}
+}
+let stop=distance,through=false,blocked=false
+if(dir.y<0&&-o.y/dir.y<=distance){stop=-o.y/dir.y;blocked=true}
+for(const a of game.blockers){
+const t=testBox(o,dir,a.x0,0,a.z0,a.x1,a.h,a.z1)
+if(t>distance)continue
+stop=Math.min(stop,t)
+if(knife||!a.crate||through||!target||t===distance)blocked=true
+else through=true
+}
+return blocked?{distance:stop,target:null,head:false,through:false}:{distance,target,head:head&&!knife,through}
+}
 function spawnBot(first=false){
 let g=game,p=g.p
 const fixed=[[[.88,6.7],[-4.7,3.8],[13,13.6],[-14,-8]], [[-2.3,8.25],[5.3,5.6],[-10.8,-1.7],[10,2.2]], [[.92,6.7],[-4.4,4.15],[10,2],[-12,-5]]]
@@ -10370,16 +10419,12 @@ if(score>best){best=score;X=x;Z=z}
 if(X==null)return
 }
 const mesh=g.spare.pop()||createBot()
-let b={...mesh,rig:mesh,seat,x:X,z:Z,hp:100,wait:[1.65,1.07,.68][g.diff]+rnd(.18,.76),step:(g.spawned*2.4)%TAU,stamp:0,turn:Math.random()>.5?1:-1,flashTime:0,visible:false,showHp:0}
+let b={...mesh,rig:mesh,seat,x:X,z:Z,hp:100,wait:[1.65,1.07,.68][g.diff]+rnd(.18,.76),step:(g.spawned*2.4)%TAU,stamp:0,turn:Math.random()>.5?1:-1,flashTime:-1,visible:false,showHp:0}
 b.root.visible=true;b.sh.visible=true;b.root.position.set(X,0,Z);b.root.rotation.set(0,Math.atan2(p.x-X,p.z-Z),0);b.flash.visible=false;b.body.rotation.x=0;g.scene.add(b.root);poseOperator(g,b,0,.016)
-g.bots.push(b);g.spawned++
+g.bots.push(b);b.uid=++g.spawned
 if(g.duo)g.duo.spawn(b)
 }
 function notifyGame(s,n=2){$('#notice').hidden=false;$('#notice').textContent=s;game.message=n}
-function feed(txt){
-let row=document.createElement('div');row.textContent=txt;$('#feed').prepend(row);if($('#feed').children.length>4)$('#feed').lastElementChild.remove()
-setTimeout(()=>row.remove(),2600)
-}
 function recordStat(key){
 data.stats[key]=(data.stats[key]||0)+1
 }
@@ -10410,11 +10455,11 @@ const g=game,s=g.fx.find(s=>!s.visible)
 if(!s)return
 s.position.copy(a).lerp(b,.5);s.scale.set(.011,.011,a.distanceTo(b));s.lookAt(b);s.material.color.set(color);s.userData={v:v3(),life:.046};s.visible=true
 }
-function removeBot(b){
+function removeBot(b,through){
 const g=game
 g.kills++;if(g.head)g.headKills++;recordStat('kills');g.bots.splice(g.bots.indexOf(b),1);g.fallen.push({b,t:.39});b.flash.visible=false;b.cast.visible=false;b.sh.visible=false
 burst(b.x,1.14,b.z,0x6f8592,13)
-sfx('frag');feed((g.head?'В голову  ·  ':'')+g.weapons[g.slot].item.name+'  ›  '+fieldTeams[g.map][0]+' '+two(g.kills))
+sfx('frag');matchHUD.frag(g,{side:0,bot:b.uid,slot:g.slot,head:g.head,air:g.airborne,through})
 g.p.hp=Math.min(100,g.p.hp+[13,7,3][g.diff])
 if(g.tactical)series.cash=Math.min(16000,series.cash+200)
 g.spawnDelay=g.mission===1?[3.5,2.6,1.9][g.diff]:1.21
@@ -10460,14 +10505,7 @@ else shotTiming(g,w)
 const spread=knife?0:spreadRadius(g,w)
 const dir=v3(rnd(-spread,spread),rnd(-spread,spread),-1).normalize().applyQuaternion(g.cam.quaternion),o=g.cam.position.clone()
 if(g.duo){if(!knife)kickView(g,w);g.duo.shot(dir);return}
-let distance=Math.min(firstWall(o,dir),knife?2.45:75),target=null,head=false
-for(let b of g.bots){
-let x=b.x,z=b.z,r=knife?.48:.31,y=b.body.position.y
-let d=testBox(o,dir,x-r*.91,1.51+y,z-r*.86,x+r*.91,2.02+y,z+r*.86)
-if(d<distance){distance=d;target=b;head=true}
-d=testBox(o,dir,x-r-.03,.025,z-r*.82,x+r+.03,1.536+y,z+r*.82)
-if(d<distance){distance=d;target=b;head=false}
-}
+const {distance,target,head,through}=traceShot(o,dir,knife,g.bots,75)
 let hit=o.clone().addScaledVector(dir,distance-.014)
 if(!knife){
 kickView(g,w)
@@ -10475,9 +10513,9 @@ if(!w.muted&&g.shots%3===0)beamFx(o.clone().addScaledVector(dir,.78).addScaledVe
 }
 if(target){
 if(head&&!knife)recordStat('heads')
-g.hits++;g.head=head&&!knife;g.hit=.2;target.showHp=1.35;target.hp-=knife?85:it.dmg*(head?(it.gun==='m4'?3.45:4):1)*Math.pow(w.tuning.falloff,Math.max(0,distance-5)/10)
+g.hits++;g.head=head;g.hit=.2;target.showHp=1.35;target.hp-=knife?85:it.dmg*(head?(it.gun==='m4'?3.45:4):1)*Math.pow(w.tuning.falloff,Math.max(0,distance-5)/10)*(through?.55:1)
 g.frag=target.hp<=0;sfx('hit');burst(hit.x,hit.y,hit.z,0x70b6cc,4)
-if(target.hp<=0)removeBot(target)
+if(target.hp<=0)removeBot(target,through)
 }else if(!knife&&distance<50){
 burst(hit.x,hit.y,hit.z,0xf5b64a,5)
 let mark=g.marks[g.markIndex++%g.marks.length];mark.visible=true;mark.position.copy(hit)
@@ -10495,7 +10533,7 @@ let chance=clamp([.4,.58,.77][d]+(9-dist)*.018-g.speed*.12,.16,.91)
 if(Math.random()<chance){
 if(g.duo){g.duo.hurt(p,[8,12,17][d],b);return}
 p.hp=Math.max(0,p.hp-Math.round([8,12,17][d]*(g.armor?.65:1)));g.damage=.57;g.damageAngle=Math.atan2(b.x-p.x,p.z-b.z);sfx('hurt')
-if(p.hp<=0){endGame(false,'Здоровье закончилось. Попробуйте ещё раз.');return}
+if(p.hp<=0){matchHUD.frag(g,{victim:0,bot:b.uid});endGame(false,'Здоровье закончилось. Попробуйте ещё раз.');return}
 }
 let dest=v3(p.x+rnd(-.8,.8),p.y+rnd(-.4,.3),p.z+rnd(-.8,.8))
 beamFx(v3(b.x,1.45,b.z).lerp(dest,Math.min(.6,1/dist)),dest.lerp(v3(b.x,1.45,b.z),.14),0xff8a4d)
@@ -10683,16 +10721,11 @@ const caption=(txt,x,y,size,color='#fff')=>{q.font='bold '+size*s+'px golos, Ari
 const textVal=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t}
 q.clearRect(0,0,W,H)
 const remain=g.duo?g.duo.remaining():g.planted?g.fuse:ops[g.mission].time-g.time
-textVal('#clock',tm(Math.max(0,Math.ceil(remain))))
+textVal('#clock',tm(Math.max(0,Math.ceil(remain))).replace(/^0/,''))
 $('#clock').style.color=remain<16?'#ff8b71':''
-$('#health b').style.width=p.hp+'%';$('#health b').style.background=p.hp<32?'#ff6050':'#78e4b7'
-textVal('#health span',p.hp);textVal('#ammo strong',g.slot===2?'3':w.ammo);textVal('#ammo span',g.slot===2?'':' / '+w.item.mag)
-textVal('#ammo b',w.item.name+' · '+(fireLabel(w)||w.item.skin))
+matchHUD.update(g,w)
 $('#vignette').style.opacity=g.damage*1.47
 $('#notice').hidden=g.message<=0
-$('#help').hidden=g.time>9&&locked
-const action=w.item.burst?'Режим огня':w.item.quiet?'Глушитель':w.item.kind===3?'Два приближения':'Прицел'
-textVal('#help',locked?'WASD  Движение  ·  '+(g.slot===2?'':'ПКМ  '+action+'  ·  ')+'R  Перезарядка  ·  F  Осмотр  ·  Esc  Пауза':'Нажмите для захвата мыши   ·   Стрелки  Обзор   ·   P  Пауза')
 textVal('#reload',g.twist?(w.muted?'Снимаю глушитель':'Устанавливаю глушитель'):g.loading>0?'Перезарядка · '+g.loading.toFixed(1)+' с':g.slot!==2&&w.ammo<6&&w.ammo<w.item.mag?'R  ·  Перезарядить':'')
 const scope=g.ads>.81&&optical(w.item)
 if(scope){
@@ -10709,26 +10742,7 @@ line(cx-radius,cy,cx+radius,cy,'#13181c',1);line(cx,cy-radius,cx,cy+radius,'#131
 for(let i=1;i<=5;i++)line(cx-7*s,cy+24*i*s,cx+7*s,cy+24*i*s,'#13181c',1.2)
 }
 }else{
-const side=Math.min(166*s,W*.2),left=28*s,top=26*s,m=side/(groundW*2+2)
-q.save();q.translate(left+side/2,top+side/2)
-q.fillStyle='#101923c9';q.fillRect(-side/2,-side/2,side,side)
-q.strokeStyle='#e3edff6b';q.lineWidth=s;q.strokeRect(-side/2,-side/2,side,side)
-q.fillStyle='#8c9caf73';for(let b of g.blockers)q.fillRect(b.x0*m,b.z0*m,b.w*m,b.d*m)
-if(g.mission===1&&g.point<2){
-let [x,z]=zonePos[g.point]
-circle(x*m,z*m,11*s,'#f8b82f');caption(g.point?'B':'A',x*m,z*m,14,'#141a21')
-}
-if(g.tactical)zonePos.forEach(([x,z],i)=>{
-if(g.planted&&i!==g.site)return
-circle(x*m,z*m,10*s,g.planted?'#ff7850':i?'#62d7ff':'#ffce46');caption(siteName(i),x*m,z*m,13,'#141a21')
-})
-for(let b of g.bots){
-if(b.visible||b.flashTime>-.26||(g.mission===0||g.mission===5)&&g.bots.length===1){circle(b.x*m,b.z*m,4.4*s,'#fa5143');circle(b.x*m,b.z*m,2.1*s,'#ffc399')}
-}
-if(g.duo&&!g.duo.duel&&g.duo.other.hp>0)circle(g.duo.other.x*m,g.duo.other.z*m,5*s,'#52f0d7')
-q.translate(p.x*m,p.z*m);q.rotate(p.yaw)
-q.fillStyle='#ffcb5350';q.beginPath();q.moveTo(0,0);q.lineTo(-15*s,-23*s);q.lineTo(15*s,-23*s);q.fill()
-q.fillStyle='#ffcb42';q.beginPath();q.moveTo(0,-8*s);q.lineTo(6*s,6*s);q.lineTo(0,4*s);q.lineTo(-6*s,6*s);q.fill();q.restore()
+matchHUD.radar(g,q,W,H)
 }
 for(let b of g.bots)if(b.visible){
 const v=v3(b.x,2.27,b.z).project(g.cam)
@@ -12571,4 +12585,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-<script src="./cs3-online-v1.js?v=2"></script></body></html>
+<script src="./cs3-match-v2.js"></script></body></html>
